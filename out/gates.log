@@ -1,0 +1,7 @@
+warn   CAPFLASH cap88         x  1  f2527-2527  "Dalawampu't siyam na" on screen 0.15 s
+warn   CAPWIDE cap21          x  1  f631-631  21 chars "Pagkatapos ng giyera,"
+warn   CAPWIDE cap43          x  1  f1233-1233  22 chars "nineteen seventy-four,"
+warn   CAPWIDE cap8           x  1  f269-269  22 chars "nineteen seventy-four."
+warn   CAPWIDE cap98          x  1  f2810-2810  23 chars "pinagkakatiwalaan niya."
+
+GATES: PASS  hard=0  waived=0  warnings=5
