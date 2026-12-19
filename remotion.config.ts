@@ -1,4 +1,5 @@
 import {Config} from '@remotion/cli/config';
+import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import webpack from 'webpack';
@@ -12,14 +13,14 @@ try {
 }
 // Mac: use the GPU (Metal). Other systems keep Remotion's default.
 if (process.platform === 'darwin') Config.setChromiumOpenGlRenderer('angle');
-// Alpine Linux: use the musl-native system Chromium instead of Remotion's glibc-only download.
-if (process.platform === 'linux') {
+// Android/proot build phone: use the musl-native system Chromium + local Mesa lavapipe (software Vulkan).
+// Chromium 136's SwiftShader SIGSEGVs on any GL readback in that proot sandbox; lavapipe works through ANGLE.
+// On a normal Linux machine these paths do not exist, so Remotion uses its own Chrome with the default renderer.
+const lvp = '/public/ricks-studio/.lavapipe/lvp.json';
+if (process.platform === 'linux' && fs.existsSync('/usr/bin/chromium') && fs.existsSync(lvp)) {
   Config.setBrowserExecutable('/usr/bin/chromium');
   Config.setChromeMode('chrome-for-testing');
-  // Chromium 136's SwiftShader SIGSEGVs on any GL readback in this proot sandbox; Mesa lavapipe
-  // (software Vulkan, extracted locally from the Alpine mesa-vulkan-swrast package) works through ANGLE.
   Config.setChromiumOpenGlRenderer(null);
-  const lvp = '/public/ricks-studio/.lavapipe/lvp.json';
   if (!process.env.VK_ICD_FILENAMES) process.env.VK_ICD_FILENAMES = lvp;
   if (!process.env.VK_DRIVER_FILES) process.env.VK_DRIVER_FILES = lvp;
   if (!process.env.LIBGL_ALWAYS_SOFTWARE) process.env.LIBGL_ALWAYS_SOFTWARE = '1';
